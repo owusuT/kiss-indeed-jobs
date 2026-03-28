@@ -34,17 +34,71 @@ class JobSummarizer {
       childList: true,
       subtree: true
     });
+
+    // Also listen for navigation changes (SPA behavior)
+    let lastUrl = location.href;
+    new MutationObserver(() => {
+      const url = location.href;
+      if (url !== lastUrl) {
+        lastUrl = url;
+        console.log('KISS: URL changed to:', url);
+        this.addSummarizeButtons();
+      }
+    }).observe(document, { subtree: true, childList: true });
+
+    // Check periodically for new content
+    setInterval(() => {
+      this.addSummarizeButtons();
+    }, 2000);
   }
 
   addSummarizeButtons() {
-    // Find job cards and description sections with updated selectors
-    const jobCards = document.querySelectorAll('.jobs-search-results__list-item, .occludable-job-card, [data-occludable-job-id]');
+    console.log('KISS: Checking for job action areas on:', location.href);
     
-    // Find the job action area (where "Apply" and "Save" buttons are)
-    const jobActionArea = document.querySelector('.jobs-apply-button, .jobs-details__top-card--apply-button, [data-test-id="apply-button"], .jobs-apply-button--primary');
+    // Find the job action area with comprehensive selectors
+    const jobActionSelectors = [
+      '.jobs-apply-button',
+      '.jobs-details__top-card--apply-button',
+      '[data-test-id="apply-button"]',
+      '.jobs-apply-button--primary',
+      '.jobs-apply-button--secondary',
+      '.jobs-search__job-details--apply-button',
+      '.jobs-details__apply-button',
+      '[data-control-name="apply"]',
+      '.artdeco-button--primary',
+      '.artdeco-button--2'
+    ];
     
-    console.log('KISS: Looking for job action area...');
-    console.log('KISS: Found job action area:', jobActionArea);
+    let jobActionArea = null;
+    for (const selector of jobActionSelectors) {
+      jobActionArea = document.querySelector(selector);
+      if (jobActionArea) {
+        console.log('KISS: Found job action area with selector:', selector);
+        break;
+      }
+    }
+    
+    // If no specific action area found, try to find the container
+    if (!jobActionArea) {
+      const actionContainers = [
+        '.jobs-apply-button__container',
+        '.jobs-details__top-card',
+        '.jobs-search__job-details--container',
+        '.jobs-details__main',
+        '.jobs-search__right-rail'
+      ];
+      
+      for (const selector of actionContainers) {
+        const container = document.querySelector(selector);
+        if (container) {
+          console.log('KISS: Found action container with selector:', selector);
+          jobActionArea = container;
+          break;
+        }
+      }
+    }
+
+    console.log('KISS: Final job action area:', jobActionArea);
 
     // Add orange summarize button to job action area on full job page
     if (jobActionArea && !jobActionArea.parentElement.querySelector('.kiss-summarize-btn')) {
