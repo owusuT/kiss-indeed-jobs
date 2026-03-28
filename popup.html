@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KISS - Job Summarizer</title>
+    <style>
+        html, body {
+            width: 380px !important;
+            min-height: 500px !important;
+            max-width: 380px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+        }
+        .popup-container {
+            width: 380px !important;
+            min-height: 500px !important;
+        }
+    </style>
+    <link rel="stylesheet" href="css/popup.css?v=8">
+</head>
+<body style="width: 380px; min-height: 500px; margin: 0; padding: 0;">
+    <div class="popup-container">
+        <header class="popup-header">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 11h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+                <h1>KISS</h1>
+            </div>
+            <p class="subtitle">Job Description Summarizer</p>
+        </header>
+
+        <main class="popup-main">
+            <div class="status-section">
+                <div class="status-indicator" id="statusIndicator">
+                    <div class="status-dot"></div>
+                    <span id="statusText">Ready</span>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Settings</h3>
+                
+                <div class="setting-item">
+                    <label for="apiKey">API Key</label>
+                    <div class="api-key-input">
+                        <input type="password" id="apiKey" placeholder="Enter your API key">
+                        <button id="toggleApiKey" class="toggle-btn">👁️</button>
+                    </div>
+                    <button id="saveApiKey" class="save-btn">Save</button>
+                </div>
+
+                <div class="setting-item">
+                    <label for="summaryLength">Summary Length</label>
+                    <select id="summaryLength">
+                        <option value="short">Short (50 words)</option>
+                        <option value="medium" selected>Medium (150 words)</option>
+                        <option value="long">Long (300 words)</option>
+                    </select>
+                </div>
+
+                <div class="setting-item">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="autoSummarize">
+                        <span class="checkmark"></span>
+                        Auto-summarize job descriptions
+                    </label>
+                </div>
+            </div>
+
+            <div class="text-input-section">
+                <h3>Quick Summarize</h3>
+                <div class="text-input-container">
+                    <textarea id="jobTextInput" placeholder="Paste job description text here to summarize..." rows="6"></textarea>
+                    <div class="text-info">
+                        <p><strong>✨ Quick Summary Criteria:</strong></p>
+                        <ul>
+                            <li>📝 Under 100 words total</li>
+                            <li>🔵 Bullet points for key info</li>
+                            <li>⚡ Scannable in 10 seconds</li>
+                            <li>🎯 Focus: What you'll do, What you need, What they offer</li>
+                        </ul>
+                    </div>
+                    <div class="text-input-actions">
+                        <button id="clearText" class="secondary-btn">Clear</button>
+                        <button id="summarizeText" class="primary-btn">Summarize Text</button>
+                    </div>
+                </div>
+                <div id="textSummaryResult" class="summary-result" style="display: none;">
+                    <h4>Summary</h4>
+                    <div id="textSummaryContent"></div>
+                    <button id="copySummary" class="copy-btn">Copy Summary</button>
+                </div>
+            </div>
+
+            <div class="actions-section">
+                <button id="viewHistory" class="action-btn secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    View History
+                </button>
+            </div>
+        </main>
+
+        <footer class="popup-footer">
+            <div class="stats">
+                <span id="summaryCount">0 summaries</span>
+            </div>
+            <div class="links">
+                <a href="#" id="helpLink">Help</a>
+                <a href="#" id="aboutLink">About</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/popup.js"></script>
+</body>
+</html>

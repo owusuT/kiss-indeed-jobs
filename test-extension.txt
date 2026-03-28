@@ -1,0 +1,11 @@
+KISS Extension Test File
+If you can see this file, the extension folder is accessible.
+Created: 2026-03-28
+Files in folder:
+- manifest.json ✓
+- popup.html ✓
+- css/popup.css ✓
+- js/background.js ✓
+- js/content.js ✓
+- js/popup.js ✓
+- images/ folder with icons ✓

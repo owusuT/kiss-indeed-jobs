@@ -1,0 +1,133 @@
+/* Content script styles for LinkedIn integration */
+
+/* Loading spinner */
+.kiss-loading .spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #e3e3e3;
+  border-top: 2px solid #0a66c2;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Summary container */
+.kiss-summary {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Close button hover effect */
+.kiss-close-btn:hover {
+  background: #e3f2fd !important;
+  color: #0a66c2 !important;
+}
+
+/* Button hover effects */
+.kiss-summarize-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(10, 102, 194, 0.3);
+}
+
+/* Message styles */
+.kiss-message {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 768px) {
+  .kiss-summarize-btn {
+    font-size: 11px !important;
+    padding: 4px 8px !important;
+  }
+  
+  .kiss-summary {
+    margin: 5px 0 !important;
+  }
+  
+  .kiss-summary h4 {
+    font-size: 14px !important;
+  }
+  
+  .kiss-summary p {
+    font-size: 12px !important;
+  }
+}
+
+/* Dark mode support for LinkedIn's dark theme */
+@media (prefers-color-scheme: dark) {
+  .kiss-summary > div {
+    background: #1a1a1a !important;
+    border-color: #0a66c2 !important;
+    color: #ffffff !important;
+  }
+  
+  .kiss-summary h4 {
+    color: #4dabf7 !important;
+  }
+  
+  .kiss-summary p {
+    color: #e0e0e0 !important;
+  }
+  
+  .kiss-loading {
+    background: #2a2a2a !important;
+    color: #4dabf7 !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .kiss-summarize-btn {
+    border: 2px solid #ffffff !important;
+  }
+  
+  .kiss-summary > div {
+    border-width: 2px !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .kiss-loading .spinner,
+  .kiss-summary,
+  .kiss-message,
+  .kiss-summarize-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Focus styles for accessibility */
+.kiss-summarize-btn:focus,
+.kiss-close-btn:focus {
+  outline: 2px solid #0a66c2;
+  outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+  .kiss-summarize-btn,
+  .kiss-loading,
+  .kiss-close-btn {
+    display: none !important;
+  }
+  
+  .kiss-summary {
+    page-break-inside: avoid;
+  }
+}
